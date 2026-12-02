@@ -3,8 +3,8 @@
 read -r -p "Veuillez entrer un dossier de destination: " dossier
 # On lit le dossier de destination proposer et on le range dans la variable dossier
 
-ls $(dossier) #Lance une requête pour voir si le dossier existe
-test=$(?) #Récupère le résultat de la requete (réeussi ou non)
+ls $dossier #Lance une requête pour voir si le dossier existe
+test=$? #Récupère le résultat de la requete (réeussi ou non)
 
 if [ "$test" -ne 0 ]; then #Si le test echoue alors on envoie un message d'erreur
 echo "ERREUR : ce dossier n'existe pas."
@@ -13,7 +13,7 @@ echo "$test" #Renvoie le résultat
 else #Sinon
 echo "$test" #Renvoie le résultat
 fichier="etat_$(date +%Y%m%d_%H%M%S)_.txt" #On donne a la variable fichier le nom du future dossier
-touch $(fichier) #On creer un fichier txt du nom contenue dans la variable fichier
+touch $fichier #On creer un fichier txt du nom contenue dans la variable fichier
 echo "$(pwd)/$fichier" #affiche le chemin vers le nouveau dossier
 
 # Le rapport
@@ -51,8 +51,8 @@ echo -e "\n" >> "$fichier"
 
 
 echo "---Connectivité---" >> "$fichier"
-ping -c 4 $(IP_passerelle) > /dev/null 2>&1 #test la connection a la passerelle
-test_passerelle=$(?) #enregistre la réponse dans la variable
+ping -c 4 $IP_passerelle > /dev/null 2>&1 #test la connection a la passerelle
+test_passerelle=$? #enregistre la réponse dans la variable
 if [ "$test_passerelle" -ne 0 ]; then #Si le test échoue affiche le message de test échouer
 echo "Test passerelle échouer" >> "$fichier"
 else #Sinon affiche que le test est réusi
@@ -60,7 +60,7 @@ echo "Test passerelle Validé"  >> "$fichier"
 fi
 
 ping -c 4 1.1.1.1 > /dev/null 2>&1 #test la connection internet
-test_internet=$(?) #enregistre la réponse dans la variable
+test_internet=$? #enregistre la réponse dans la variable
 if [ "$test_internet" -ne 0 ]; then #Si le test échoue affiche le message de test échouer
 echo "Test internet échouer" >> "$fichier"
 else #Sinon affiche que le test est réusi
@@ -68,7 +68,7 @@ echo "Test internet Validé"  >> "$fichier"
 fi
 
 ping -c 4 google.fr > /dev/null 2>&1 #test la connection au DNS
-test_dns=$(?) #enregistre la réponse dans la variable
+test_dns=$? #enregistre la réponse dans la variable
 if [ "$test_dns" -ne 0 ]; then #Si le test échoue affiche le message de test échouer
     echo "Test DNS échoué" >> "$fichier"
 else #Sinon affiche que le test est réusi
